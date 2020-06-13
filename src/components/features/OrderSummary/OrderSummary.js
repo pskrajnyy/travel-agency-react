@@ -9,7 +9,7 @@ class OrderSummary extends React.Component {
     const {tripCost, options} = this.props;
     return (
       <h2 className={styles.component}>
-        Total:  <strong>{calculateTotal(formatPrice(tripCost), options)}</strong>
+        Total:  <strong>{calculateTotal(formatPrice(tripCost), options)}</strong> $
       </h2>
     );
   }
