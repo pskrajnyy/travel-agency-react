@@ -3,18 +3,28 @@ import PropTypes from 'prop-types';
 import {Link} from 'react-router-dom';
 import styles from './TripSummary.scss';
 import {Col} from 'react-flexbox-grid';
+import {promoTimer} from '../../../utils/promoTimer';
+import {promoPrice} from '../../../utils/promoPrice';
+import {formatPrice} from '../../../utils/formatPrice';
 
 class TripSummary extends React.Component {
 
   render() {
     const {id, image, name, cost, days, tags} = this.props;
     let renderTags = null;
+    let renderPromoPrice = null;
 
     if(tags && tags.length > 0) {
       renderTags = <div className={styles.tags}>
         {tags.map(tag => (
           <span className={styles.tag} key={tag.toString()}>{tag}</span>
         ))}
+      </div>;
+    }
+
+    if(promoTimer() === true) {
+      renderPromoPrice = <div>
+        <span>Promo price: {formatPrice(promoPrice(cost, 20))}</span>
       </div>;
     }
 
@@ -26,6 +36,7 @@ class TripSummary extends React.Component {
             <h3 className={styles.title}>{name}</h3>
             <div className={styles.details}>
               <span>{days} days</span>
+              {renderPromoPrice}
               <span>from {cost}</span>
             </div>
             {renderTags}

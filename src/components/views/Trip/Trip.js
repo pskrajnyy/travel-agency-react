@@ -14,13 +14,30 @@ import OrderForm from '../../features/OrderForm/OrderFormCointainer';
 
 import styles from './Trip.scss';
 import {Grid, Row, Col} from 'react-flexbox-grid';
+import {promoTimer} from '../../../utils/promoTimer';
+import {promoPrice} from '../../../utils/promoPrice';
+import {formatPrice} from '../../../utils/formatPrice';
 
 const Trip = ({error, name, image, cost, days, description, country, intro, id}) => {
+  let renderPromoPrice = null;
+  let renderPromoOptions = <OrderForm tripCost={cost} name={name} id={id} countryCode={country.alpha2Code} />;
+
+  if(promoTimer() === true) {
+    renderPromoPrice = <div>
+      <h2><strong>PROMOTION Price from:</strong> {formatPrice(promoPrice(cost, 20))}</h2>
+      <p>Standard price: {cost}</p>
+    </div>;
+
+    renderPromoOptions = <OrderForm tripCost={formatPrice(promoPrice(cost, 20))} name={name} id={id} countryCode={country.alpha2Code} />;
+  }
+
   if(error) return <NotFound />;
+
   else return (
     <Section>
       <Grid>
         <PageTitle text={name} />
+        {renderPromoPrice}
       </Grid>
       <DetailsBox>
         <DetailsImage>
@@ -71,7 +88,7 @@ const Trip = ({error, name, image, cost, days, description, country, intro, id})
         <Row>
           <Col xs={12}>
             <PageTitle text='Trip options' />
-            <OrderForm tripCost={cost} name={name} id={id} countryCode={country.alpha2Code} />
+            {renderPromoOptions}
           </Col>
         </Row>
       </Grid>

@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './HappyHourAd.scss';
 import { formatTime } from '../../../utils/formatTime';
+import {promoTimer} from '../../../utils/promoTimer';
 
 class HappyHourAd extends React.Component {
 
@@ -9,25 +10,13 @@ class HappyHourAd extends React.Component {
     setInterval(() => this.forceUpdate(), 1000);
   }
 
-  getCountdownTime(){
-    const currentTime = new Date();
-    const nextNoon = new Date(Date.UTC(currentTime.getUTCFullYear(), currentTime.getUTCMonth(), currentTime.getUTCDate(), 12, 0, 0, 0));
-
-    if(currentTime.getUTCHours() >= 12){
-      nextNoon.setUTCDate(currentTime.getUTCDate()+1);
-    }
-
-    return Math.round((nextNoon.getTime() - currentTime.getTime())/1000);
-  }
-
   render() {
-    const countDown = this.getCountdownTime();
     let dynamicPromoInput;
-    if (countDown > 82800) {
+    if (promoTimer() === true) {
       dynamicPromoInput = 'It\'s your time! Take advantage of Happy Hour! All offers 20% off!';
     }
     else {
-      dynamicPromoInput = formatTime(countDown);
+      dynamicPromoInput = formatTime(promoTimer()[1]);
     }
     return(
       <div className={styles.component}>
