@@ -24,7 +24,7 @@ class HappyHourAd extends React.Component {
     const countDown = this.getCountdownTime();
     let dynamicPromoInput;
     if (countDown > 82800) {
-      dynamicPromoInput = 'lorem ipsum';
+      dynamicPromoInput = 'It\'s your time! Take advantage of Happy Hour! All offers 20% off!';
     }
     else {
       dynamicPromoInput = formatTime(countDown);
