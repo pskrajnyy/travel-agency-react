@@ -4,10 +4,41 @@ import {Row, Col} from 'react-flexbox-grid';
 import OrderSummary from '../OrderSummary/OrderSummary';
 import OrderOption from '../OrderOption/OrderOption';
 import pricing from '../../../data/pricing';
+import settings from '../../../data/settings';
+import {calculateTotal} from '../../../utils/calculateTotal';
+import {formatPrice} from '../../../utils/formatPrice';
+import Button from '../../common/Button/Button';
+
+const sendOrder = (options, tripCost) => {
+  const totalCost = formatPrice(calculateTotal(tripCost, options));
+
+  const payload = {
+    ...options,
+    totalCost,
+  };
+
+  const url = settings.db.url + '/' + settings.db.endpoint.orders;
+
+  const fetchOptions = {
+    cache: 'no-cache',
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  };
+
+  fetch(url, fetchOptions)
+    .then(function (response) {
+      return response.json();
+    }).then(function (parsedResponse) {
+      console.log('parsedResponse', parsedResponse);
+    });
+};
 
 class OrderForm extends React.Component {
   render() {
-    const {tripCost, options, setOrderOption} = this.props;
+    const {tripCost, options, setOrderOption, name, id, countryCode} = this.props;
     return (
       <Row>
         {pricing.map(option => (
@@ -18,6 +49,9 @@ class OrderForm extends React.Component {
         <Col xs={12}>
           <OrderSummary tripCost={tripCost} options={options}/>
         </Col>
+        <Col xs={12}>
+          <Button onClick={() => sendOrder(options, tripCost, name, id, countryCode)}>Order now!</Button>
+        </Col>
       </Row>
     );
   }
@@ -27,6 +61,9 @@ OrderForm.propTypes = {
   tripCost: PropTypes.string,
   options: PropTypes.object,
   setOrderOption: PropTypes.func,
+  name: PropTypes.string,
+  id: PropTypes.string,
+  countryCode: PropTypes.string,
 };
 
 export default OrderForm;

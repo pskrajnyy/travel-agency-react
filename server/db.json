@@ -1,0 +1,19 @@
+{
+  "orders": [
+    {
+      "car-rental": "full",
+      "accommodation": "suite",
+      "features": [
+        "kitchen",
+        "pool"
+      ],
+      "adults": "2",
+      "children": 0,
+      "name": "dfgfdg",
+      "contact": "dfgfdg",
+      "start-date": "2020-06-15T22:00:00.000Z",
+      "totalCost": "$106,962",
+      "id": 1
+    }
+  ]
+}
