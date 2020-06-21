@@ -5,8 +5,10 @@ import PageTitle from '../../common/PageTitle/PageTitle';
 import List from '../../common/List/List';
 import ListItem from '../../common/ListItem/ListItem';
 import {Grid, Row, Col} from 'react-flexbox-grid';
+import {phone} from '../../../utils/phone';
 
 class Info extends React.Component {
+
   render() {
     return (
       <Section>
@@ -21,7 +23,7 @@ class Info extends React.Component {
             <Col md={12} lg={4} lgOffset={2}>
               <List variant='light'>
                 <ListItem title='Support Agent: Linda Blair' icon='headset' />
-                <ListItem title='678.243.8455' icon='phone' />
+                <ListItem title={phone().props.children[1]} icon='phone' />
                 <ListItem title='support@example.com' icon='envelope' />
                 <ListItem title='1591 Stanton Road, Boston, MA 02127' icon='map-marker-alt' />
               </List>

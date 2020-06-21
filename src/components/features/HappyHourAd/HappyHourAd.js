@@ -27,6 +27,6 @@ class HappyHourAd extends React.Component {
       </div>
     );
   }
-};
+}
 
 export default HappyHourAd;
