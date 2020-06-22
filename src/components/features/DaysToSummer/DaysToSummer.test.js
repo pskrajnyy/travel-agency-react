@@ -1,30 +1,67 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import {shallow} from 'enzyme';
 import DaysToSummer from './DaysToSummer';
+import {formatDays} from '../../../utils/formatDays';
 
 const select = {
-  title: '.title',
+  daysDescription: '.daysDescription',
 };
 
 const mockProps = {
-  days: 20,
+  daysDescription: 'XXX days to summer',
 };
 
 describe('Component DaysToSummer', () => {
-
   it('should render without crashing', () => {
-    const component = shallow(<DaysToSummer/>);
+    const component = shallow (<DaysToSummer />);
     expect(component).toBeTruthy();
   });
 
-  it('should render heading', () => {
-    const component = shallow(<DaysToSummer />);
-    expect(component.exists(select.title)).toEqual(true);
+  it('should render description', () => {
+    const component = shallow (<DaysToSummer />);
+    expect(component.exists(select.daysDescription)).toEqual(true);
   });
 
-  it('should recive title from props', () => {
+});
+
+const trueDate = Date;
+const mockDate = customDate => class extends Date {
+  constructor(...args) {
+    if(args.length) {
+      super(...args);
+    } else {
+      super(customDate);
+    }
+    return this;
+  }
+  static now(){
+    return (new Date(customDate)).getTime();
+  }
+};
+
+const checkDaysAtDate = (date, expectedDescription) => {
+  it(`should show correct at ${date}`, () => {
+    global.Date = mockDate(`${date}T00:00:00.135Z`);
+
     const component = shallow(<DaysToSummer {...mockProps} />);
-    expect(component.find(select.title).text()).toEqual('There are 20 days until summer');
-  });
+    const renderedTime = component.find(select.daysDescription).text();
+    expect(renderedTime).toEqual(expectedDescription);
 
+    global.Date = trueDate;
+  });
+};
+
+beforeAll(() => {
+  const utilsModule = jest.requireActual('../../../utils/formatDays.js');
+  utilsModule.formatDays = jest.fn(days => days);
+});
+
+describe('Component DaysToSummer with mocked Date', () => {
+  checkDaysAtDate('2019-06-20', '1');
+  checkDaysAtDate('2019-12-22', '182');
+  checkDaysAtDate('2018-10-04', '260');
+  checkDaysAtDate('2018-09-23', '271');
+  checkDaysAtDate('2019-06-21', 'We have summer!');
+  checkDaysAtDate('2019-07-20', 'We have summer!');
+  checkDaysAtDate('2019-09-22', 'We have summer!');
 });

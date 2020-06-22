@@ -1,26 +1,39 @@
 import React from 'react';
-import styles from './DaysToSummers.scss';
-import PropTypes from 'prop-types';
+import styles from './DaysToSummer.scss';
+import {formatDays} from '../../../utils/formatDays';
 
-const DaysToSummer = ({ days }) => (
-  <div className={styles.title}>
-    {days > 0 && (
-      <span>There are {days} days until summer</span>
-    )}
+class DaysToSummer extends React.Component {
 
-    {(days <= 0 && days != 1) && (
-      <span>We have summer!</span>
-    )}
+  constructor(){
+    super();
 
-    {days == 1 && (
-      <span>1 day left until summer</span>
-    )}
-  </div>
-);
+    setInterval(() => this.forceUpdate(), 24 * 60 * 60 * 1000);
+  }
 
+  getCountdownDays() {
+    const currentTime = new Date();
+    const oneDay = 24 * 60 * 60 * 1000;
+    const nextHoliday = new Date(Date.UTC(currentTime.getUTCFullYear(), 5, 21, 0, 0, 0));
 
-DaysToSummer.propTypes = {
-  days: PropTypes.number,
-};
+    if ((currentTime.getUTCMonth() == 5 && currentTime.getUTCDate() >= 21) || currentTime.getUTCMonth() > 5) {
+      nextHoliday.setFullYear(currentTime.getUTCFullYear() + 1);
+    }
+
+    if ((currentTime.getUTCMonth() == 5 && currentTime.getUTCDate() >= 21) || currentTime.getUTCMonth() == 6 || currentTime.getUTCMonth() == 7 || (currentTime.getUTCMonth() == 8 && currentTime.getUTCDate() < 23)) {
+      return 'We have summer!';
+    } else {
+      return Math.round(Math.abs(nextHoliday.getTime() - currentTime.getTime())/oneDay);
+    }
+  }
+
+  render() {
+    return (
+      <div className={styles.component}>
+        <h3 className={styles.daysDescription}>{formatDays(this.getCountdownDays())}</h3>
+      </div>
+    );
+  }
+
+}
 
 export default DaysToSummer;
